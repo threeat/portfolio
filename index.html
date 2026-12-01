@@ -53,6 +53,26 @@ header.top{display:flex;justify-content:space-between;align-items:center;padding
 .stat span{font-size:13px;color:var(--ink-3)}
 @media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
 
+/* 3D stage */
+.stage-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.stage-head h2{margin:0 0 4px}
+.stage-head .sub{margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px}
+.legend button{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);padding:5px 11px;border-radius:999px;font:inherit;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.legend button i{width:8px;height:8px;border-radius:50%}
+.legend button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stage{position:relative;height:clamp(440px,68vh,680px);border-radius:24px;overflow:hidden;background:radial-gradient(ellipse 80% 70% at 50% 45%,#272040 0%,#120f1d 55%,#0b0a12 100%);border:1px solid var(--line);touch-action:pan-y}
+.stage canvas{display:block;width:100%;height:100%;cursor:grab;opacity:0;transition:opacity .8s}
+.stage.ready canvas{opacity:1}
+.stage:active canvas{cursor:grabbing}
+.stage-hint{position:absolute;left:16px;bottom:14px;font-size:12px;color:#b9b4c9;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:5px 10px;border-radius:999px;pointer-events:none}
+.stage-loading{position:absolute;inset:0;display:grid;place-items:center;color:#8b86a0;font-size:14px;pointer-events:none;transition:opacity .4s}
+.stage.ready .stage-loading{opacity:0}
+.stage-tip{position:absolute;left:0;top:0;max-width:250px;background:rgba(20,18,30,.92);border:1px solid rgba(255,255,255,.12);color:#fff;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;pointer-events:none;opacity:0;transition:opacity .15s;backdrop-filter:blur(6px)}
+.stage-tip.on{opacity:1}
+.stage-tip b{display:block;font-size:14px;margin-bottom:2px}
+.stage-tip span{color:#b9b4c9}
+
 /* story frame */
 section.block{padding:40px 0}
 .block h2{font-size:22px;letter-spacing:-.02em;margin:0 0 4px}
@@ -77,6 +97,7 @@ section.block{padding:40px 0}
 .tl-bar:hover{transform:translateY(-1px)}
 .tl-bar.label-out{color:var(--ink-2);background:transparent!important;padding:0}
 .tl-bar .dot{width:10px;height:10px;border-radius:50%;margin-right:6px;flex:none}
+.tl-bar.flip .dot{margin:0 0 0 6px}
 
 /* filters + grid */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
@@ -88,7 +109,12 @@ section.block{padding:40px 0}
 @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:600px){.grid{grid-template-columns:1fr}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;display:flex;flex-direction:column;text-align:left;padding:0;font:inherit;color:inherit;transition:transform .18s,box-shadow .18s}
-.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:var(--shadow);outline:none}
+.card{transform-style:preserve-3d;will-change:transform}
+.card:hover,.card:focus-visible{box-shadow:var(--shadow);outline:none}
+.card:focus-visible{transform:translateY(-3px)}
+.card .glare{position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.22),transparent 55%);opacity:0;transition:opacity .2s}
+.card:hover .glare{opacity:1}
+.card{position:relative}
 .card.featured{grid-column:span 1}
 .thumb{aspect-ratio:16/10;background:var(--surface-2);position:relative;overflow:hidden;display:grid;place-items:center}
 .thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
@@ -170,6 +196,18 @@ footer{padding:40px 0 60px;color:var(--ink-3);font-size:13px}
     <h1>불편함을 <em>한 문장</em>으로 말하고,<br>결과는 내 눈으로 확인합니다.</h1>
     <p>코드를 직접 쓰기보다 AI에게 정확히 시키고, 써 보고, 다시 고치는 방식으로 만든 프로젝트들입니다. 각 프로젝트마다 문제 인식부터 실제 프롬프트, 수정 과정, 결과까지 담았습니다.</p>
     <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="block">
+    <div class="stage-head">
+      <div><h2>3D 프로젝트 맵</h2><p class="sub">드래그해서 돌리고, 휠·두 손가락으로 확대해요. 패널을 누르면 스토리가 열립니다.</p></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="stage-loading">우주를 펼치는 중…</div>
+      <div class="stage-tip" id="stageTip"></div>
+      <div class="stage-hint">⟲ 드래그해서 둘러보기</div>
+    </div>
   </section>
 
   <section class="block">
@@ -295,8 +333,10 @@ footer{padding:40px 0 60px;color:var(--ink-3);font-size:13px}
         const [a, b] = range(p);
         const left = (a - min) / n * 100, width = (b - a + 1) / n * 100;
         const narrow = width < 100 / n * 1.01 && n > 4;
+        const flip = narrow && left + width > 70;
         const c = catColor(p.category);
-        return `<div class="tl-row"><button class="tl-bar ${narrow ? 'label-out' : ''}" data-id="${esc(p.id)}" style="left:${left}%;${narrow ? '' : `width:${width}%;`}background:${c}" title="${esc(p.title)} · ${esc(p.period)}">${narrow ? `<span class="dot" style="background:${c}"></span>` : ''}${esc(p.title)}</button></div>`;
+        const pos = flip ? `right:${100 - left - width}%;flex-direction:row-reverse;` : `left:${left}%;`;
+        return `<div class="tl-row"><button class="tl-bar ${narrow ? 'label-out' : ''} ${flip ? 'flip' : ''}" data-id="${esc(p.id)}" style="${pos}${narrow ? '' : `width:${width}%;`}background:${c}" title="${esc(p.title)} · ${esc(p.period)}">${narrow ? `<span class="dot" style="background:${c}"></span>` : ''}${esc(p.title)}</button></div>`;
       }).join('')}</div>`;
     el.querySelectorAll('.tl-bar').forEach(b => b.onclick = () => openDetail(b.dataset.id));
   }
@@ -321,7 +361,7 @@ footer{padding:40px 0 60px;color:var(--ink-3);font-size:13px}
     VISIBLE = PROJECTS.filter(p => FILTER === '전체' || p.category === FILTER);
     document.getElementById('countSub').textContent = `${VISIBLE.length}개 · 카드를 누르면 문제 인식부터 해결까지의 스토리가 열립니다`;
     document.getElementById('grid').innerHTML = VISIBLE.map(p => `
-      <button class="card ${p.featured ? 'featured' : ''}" type="button" data-id="${esc(p.id)}">
+      <button class="card ${p.featured ? 'featured' : ''}" type="button" data-id="${esc(p.id)}"><span class="glare"></span>
         ${thumb(p)}
         <div class="card-body">
           <div class="meta"><span class="cat"><i style="background:${catColor(p.category)}"></i>${esc(p.category)}</span><span>${esc(p.period)}</span></div>
@@ -330,7 +370,17 @@ footer{padding:40px 0 60px;color:var(--ink-3);font-size:13px}
           <div class="iter"><span>💬 프롬프트 ${(p.prompt ? 1 : 0) + (p.iterations?.length || 0)}</span><span>🔁 수정 ${p.iterations?.length || 0}회</span></div>
         </div>
       </button>`).join('') || '<div class="loading">아직 프로젝트가 없습니다.</div>';
-    document.querySelectorAll('.card').forEach(c => c.onclick = () => openDetail(c.dataset.id));
+    document.querySelectorAll('.card').forEach(c => {
+      c.onclick = () => openDetail(c.dataset.id);
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      c.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse') return;
+        const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        c.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 10}deg) rotateY(${(x - 0.5) * 12}deg) translateY(-4px) scale(1.02)`;
+        c.style.setProperty('--gx', x * 100 + '%'); c.style.setProperty('--gy', y * 100 + '%');
+      });
+      c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+    });
   }
 
   // ---------- detail ----------
@@ -383,6 +433,11 @@ footer{padding:40px 0 60px;color:var(--ink-3);font-size:13px}
   load().then(ps => {
     PROJECTS = ps;
     renderStats(); renderTimeline(); renderFilters(); renderGrid();
+    const cats = ['전체', ...new Set(PROJECTS.map(p => p.category))];
+    document.getElementById('legend').innerHTML = cats.map((c, k) => `<button type="button" data-legend="${esc(c)}" aria-pressed="${k === 0}">${k ? `<i style="background:${catColor(c)}"></i>` : ''}${esc(c)}</button>`).join('');
+    window.__openDetail = openDetail;
+    window.PORTFOLIO = PROJECTS;
+    dispatchEvent(new Event('portfolio-ready'));
     const id = decodeURIComponent(location.hash.slice(1));
     if (id) openDetail(id, false);
   }).catch(err => {
@@ -390,5 +445,12 @@ footer{padding:40px 0 60px;color:var(--ink-3);font-size:13px}
   });
 })();
 </script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="space3d.js"></script>
 </body>
 </html>
