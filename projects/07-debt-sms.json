@@ -67,5 +67,11 @@
     "ai": [
       "FastAPI 서버, 가드레일, 실행기 구현"
     ]
-  }
+  },
+  "tech": [
+    "Python",
+    "FastAPI",
+    "Claude API",
+    "Cloudflare Tunnel"
+  ]
 }

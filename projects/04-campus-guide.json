@@ -125,5 +125,14 @@
       "기능별 커밋과 충돌 확인",
       "채팅방·누티·다국어 구현"
     ]
-  }
+  },
+  "tech": [
+    "JavaScript",
+    "HTML/CSS",
+    "Git",
+    "GitHub Actions",
+    "Leaflet",
+    "공공데이터포털 API",
+    "Ollama"
+  ]
 }

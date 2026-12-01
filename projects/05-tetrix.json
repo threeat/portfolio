@@ -103,5 +103,12 @@
       "v1: 무료 LLM이 게임 코드 작성",
       "최종판: 대전 동기화와 AI 상대 구현"
     ]
-  }
+  },
+  "tech": [
+    "JavaScript",
+    "HTML Canvas",
+    "Web Audio API",
+    "Firebase Realtime DB",
+    "GitHub Pages"
+  ]
 }

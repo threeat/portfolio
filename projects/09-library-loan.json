@@ -98,5 +98,10 @@
       "solution.py와 웹페이지",
       "테스트 작성과 실행"
     ]
-  }
+  },
+  "tech": [
+    "Python",
+    "Pyodide",
+    "GitHub Pages"
+  ]
 }

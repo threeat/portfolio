@@ -66,5 +66,11 @@
     "ai": [
       "서버·권한·파일 저장 구현"
     ]
-  }
+  },
+  "tech": [
+    "Node.js",
+    "Express",
+    "SQLite",
+    "HTML/CSS"
+  ]
 }

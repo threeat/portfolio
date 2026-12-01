@@ -156,5 +156,15 @@
       "Ollama AI 서버와 터널 보안",
       "소개 영상·인포그래픽 제작"
     ]
-  }
+  },
+  "tech": [
+    "JavaScript",
+    "HTML/CSS",
+    "Node.js",
+    "Transformers.js",
+    "Ollama",
+    "Claude API",
+    "Cloudflare Tunnel",
+    "GitHub Pages"
+  ]
 }

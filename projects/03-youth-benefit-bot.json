@@ -122,5 +122,12 @@
       "카카오 인증 스크립트와 진단",
       "토큰 암호화 보관"
     ]
-  }
+  },
+  "tech": [
+    "Python",
+    "GitHub Actions",
+    "Gemini API",
+    "공공데이터포털 API",
+    "Kakao Message API"
+  ]
 }

@@ -74,5 +74,10 @@
       "AI 서버와 터널 구성",
       "모델 비교 시험"
     ]
-  }
+  },
+  "tech": [
+    "Next.js",
+    "Ollama",
+    "Cloudflare Tunnel"
+  ]
 }

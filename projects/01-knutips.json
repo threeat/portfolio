@@ -158,5 +158,17 @@
       "보안 규칙 작성과 시험",
       "영상 제작과 배포"
     ]
-  }
+  },
+  "tech": [
+    "JavaScript",
+    "HTML/CSS",
+    "Python",
+    "Firebase Hosting",
+    "Firestore",
+    "Firebase Auth",
+    "Leaflet",
+    "OpenStreetMap",
+    "Kakao Map API",
+    "공공데이터포털 API"
+  ]
 }

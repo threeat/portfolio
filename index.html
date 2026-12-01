@@ -354,6 +354,7 @@ dialog::backdrop{background:rgba(5,6,20,.7);backdrop-filter:blur(4px)}
   <!-- skills -->
   <section id="skills" class="reveal">
     <div class="sec-title"><span>Skills</span></div>
+    <p class="sub">프로젝트에 실제로 적용한 기술만 모았습니다 · ×숫자는 사용한 프로젝트 수</p>
     <div class="marquee"><div class="track" id="track1"></div></div>
     <div class="marquee rev"><div class="track" id="track2"></div></div>
   </section>
@@ -462,7 +463,7 @@ dialog::backdrop{background:rgba(5,6,20,.7);backdrop-filter:blur(4px)}
   const startYM = p => { const m = String(p.period || '').match(/(\d{4})\D+(\d{1,2})/); return m ? +m[1] * 100 + +m[2] : 0; };
   const fmtYM = v => `${Math.floor(v / 100)}.${String(v % 100).padStart(2, '0')}`;
   const promptCount = p => (p.prompt ? 1 : 0) + (p.iterations?.length || 0);
-  const tagCounts = () => { const c = {}; PROJECTS.forEach(p => (p.tags || []).forEach(t => { c[t] = (c[t] || 0) + 1; })); return Object.entries(c).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])); };
+  const tagCounts = () => { const c = {}; PROJECTS.forEach(p => (p.tech || []).forEach(t => { c[t] = (c[t] || 0) + 1; })); return Object.entries(c).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])); };
 
   let PROJECTS = [], FILTER = '전체', VISIBLE = [];
 
