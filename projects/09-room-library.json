@@ -1,0 +1,59 @@
+{
+  "id": "09-room-library",
+  "order": 9,
+  "featured": false,
+  "title": "강의실 예약 · 도서관 대출 (실기 시험)",
+  "subtitle": "코드를 읽지 않고도 '결과가 맞는지 내 눈으로' 검증하기",
+  "category": "실습·과제",
+  "period": "2026.10",
+  "image": "assets/room.png",
+  "imageShape": "wide",
+  "tags": [
+    "Python",
+    "브라우저 Python",
+    "테스트 설계",
+    "GitHub Pages"
+  ],
+  "links": [
+    {
+      "label": "강의실 예약",
+      "url": "https://threeat.github.io/room-booking/"
+    },
+    {
+      "label": "도서관 대출",
+      "url": "https://threeat.github.io/library-loan/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/threeat/library-loan"
+    }
+  ],
+  "why": "바이브코딩 실기 시험: Claude에게 만들게 하고, 결과가 맞는지는 내가 확인해야 했다.",
+  "problem": "겹침(10~12 다음 12~13은 허용), 3시간 초과, 1인 하루 2건, 대출 정지 중 반납 같은 경계 조건을 AI가 놓치기 쉬웠다.",
+  "approach": "PROBLEM.md를 통째로 읽힘 → solution.py 작성 → check.py 샘플 통과 → 웹은 solution.py를 그대로 불러 쓰게 해서 규칙 중복 금지 → 경계값·임의 테스트 직접 추가.",
+  "prompt": "solution.py의 RoomBooking을 그대로 불러 쓰는 강의실 예약 웹페이지를 만들어줘. 예약 규칙은 웹에 따로 만들지 마. 예약, 취소, 시간표 보기가 되고, 예약이 거절되면 \"실패\"라고 크게 보여줘.",
+  "output": "check.py 5개 통과, 웹에서 예약·취소·시간표, 거절 시 '실패' 대형 표시.",
+  "iterations": [
+    {
+      "prompt": "대출 정지 중이어도 반납은 할수있습니다. 정지는 빌리는 것만 막습니다. … 빌린 날보다 이른 날짜로 반납하는 것만 문제지대로 실패입니다.",
+      "fix": "AI의 질문에 문제지 기준으로 답해 해석 차이를 제거"
+    },
+    {
+      "prompt": "임의 샘플 20개 만들어서 확인해봐",
+      "fix": "자체 테스트 20개와 경계값 테스트로 직접 검증"
+    },
+    {
+      "prompt": "LibraryLoan, borrow, return_book, get_loans 이름은 바꾸지 마세요. … 안바꿨지?",
+      "fix": "채점 조건(함수 이름) 재확인"
+    },
+    {
+      "prompt": "여기서 문제가 될만한거 없어?",
+      "fix": "빈 이름 예약 거절 등 추가 방어"
+    }
+  ],
+  "result": [
+    "두 시험 모두 샘플 테스트 전부 통과 + 자체 테스트 추가",
+    "휴대폰으로 열리는 배포 링크 제출"
+  ],
+  "lessons": "AI가 만든 코드를 검증하는 가장 쉬운 방법은 '내가 예상한 결과표'를 먼저 쓰고 테스트를 늘리는 것이었다."
+}

@@ -1,0 +1,30 @@
+{
+  "id": "08-homework-system",
+  "order": 8,
+  "featured": false,
+  "title": "숙제 제출 시스템",
+  "subtitle": "노트북 한 대를 서버로 — 같은 Wi-Fi의 교수·학생용 수업 관리",
+  "category": "앱",
+  "period": "2026.09",
+  "image": null,
+  "imageShape": "wide",
+  "tags": [
+    "Node.js",
+    "node:sqlite",
+    "권한 관리(RBAC)",
+    "파일 업로드",
+    "감사 로그"
+  ],
+  "links": [],
+  "why": "수업 과제를 메신저와 메일로 받으면 버전·지각·피드백 관리가 어렵다.",
+  "problem": "별도 서버 없이 강의실 노트북 하나로 돌아가야 했고, 권한(학생/교수/관리자)을 화면 메뉴가 아니라 서버에서 막아야 했다.",
+  "approach": "Node.js 내장 SQLite로 설치 의존성 최소화 → 서버단 권한 검사 → 재제출 버전 관리·ZIP 일괄 다운로드 → 백업과 감사 로그.",
+  "prompt": null,
+  "output": "회원가입/승인, 과제·제출·채점·피드백, 메시지, 공지, 관리자 대시보드, 라이트/다크 테마, 모바일 반응형.",
+  "iterations": [],
+  "result": [
+    "npm install 후 npm start 한 번으로 실행",
+    "교수용 과제별 ZIP(학생별 최신본, 지각 표시)"
+  ],
+  "lessons": "'프론트에서 메뉴를 숨기는 것'과 '서버에서 막는 것'은 다르다는 보안 기본을 직접 구현하며 익혔다."
+}

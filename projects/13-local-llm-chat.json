@@ -1,0 +1,28 @@
+{
+  "id": "13-local-llm-chat",
+  "order": 13,
+  "featured": false,
+  "title": "로컬 LLM 채팅 (hi)",
+  "subtitle": "내 PC의 Ollama로 돌리는 채팅 — 키·요금·외부 전송 없음",
+  "category": "AI 협업",
+  "period": "2026.10",
+  "image": null,
+  "imageShape": "wide",
+  "tags": [
+    "Next.js",
+    "Ollama",
+    "로컬 LLM",
+    "Cloudflare Tunnel"
+  ],
+  "links": [],
+  "why": "API 요금과 개인정보 전송 없이 LLM을 써 보고 싶었다.",
+  "problem": "로컬 모델은 내 PC에서만 돌아서 GitHub Pages에 올린 앱에서는 쓸 수 없었다.",
+  "approach": "Next.js 채팅 UI로 시작 → 인연노트와 합쳐 'AI 서버'로 감싸고 터널로 공개 → 방문자도 키 없이 사용.",
+  "prompt": "hi는 로컬 llm이야 이거를 1번에 적용하고 싶은데 어떤 방식으로 적용할수있을까 / 로컬 ollama를 api형식으로 바꿔서 만들수는 없어? / 알아서 돈 안들고 보안 문제 없는걸로 해줘",
+  "output": "로컬 Ollama를 API처럼 쓰는 인연노트 AI 서버.",
+  "iterations": [],
+  "result": [
+    "인연노트의 'AI 서버' 대화 모드로 흡수"
+  ],
+  "lessons": "작은 실험 프로젝트가 다음 프로젝트의 부품이 된다."
+}

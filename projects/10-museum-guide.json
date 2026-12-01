@@ -1,0 +1,42 @@
+{
+  "id": "10-museum-guide",
+  "order": 10,
+  "featured": false,
+  "title": "충주 박물관 오디오 가이드",
+  "subtitle": "전시물 사진을 누르면 해설이 재생되는 모바일 웹",
+  "category": "실습·과제",
+  "period": "2026.05",
+  "image": "assets/museum.png",
+  "imageShape": "phone",
+  "tags": [
+    "HTML/CSS",
+    "오디오",
+    "GitHub Pages",
+    "모바일 우선"
+  ],
+  "links": [
+    {
+      "label": "충주박물관",
+      "url": "https://threeat.github.io/Backdoor26.github.io/"
+    },
+    {
+      "label": "충주고구려비 전시",
+      "url": "https://threeat.github.io/Backdoor3.github.io/"
+    }
+  ],
+  "why": "전시실에서 휴대폰만으로 해설을 들을 수 있게 하고 싶었다.",
+  "problem": "데스크톱과 모바일에서 배경 이미지 비율이 달라 화면이 깨졌다.",
+  "approach": "전시물마다 이미지+음원 한 쌍 → 배경을 데스크톱/모바일 두 장으로 분리.",
+  "prompt": null,
+  "output": "'Listen While You Explore' — 전시물 카드를 누르면 오디오 재생.",
+  "iterations": [
+    {
+      "prompt": "(2차) 모바일에서 배경이 잘린다",
+      "fix": "데스크톱용·모바일용 배경 분리"
+    }
+  ],
+  "result": [
+    "전시 2종 배포 (전시물 7개·9개)"
+  ],
+  "lessons": "처음으로 GitHub Pages에 배포해 본 프로젝트 — 이후 모든 프로젝트의 배포 방식이 됐다."
+}

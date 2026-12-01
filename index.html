@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>threeat · 바이브코딩 포트폴리오</title>
+<meta name="description" content="문제 인식부터 프롬프트, 결과, 수정까지 — 바이브코딩 프로젝트 스토리 모음">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#f6f4ef; --surface:#ffffff; --surface-2:#efece5; --ink:#1b1a17; --ink-2:#55524b; --ink-3:#8a867c;
+  --line:#e2ded4; --accent:#c2410c; --accent-soft:#fbe6db; --accent-ink:#9a3412;
+  --c-app:#2563eb; --c-bot:#0f766e; --c-lab:#a16207; --c-ai:#7c3aed; --c-etc:#6b7280;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);
+  --radius:16px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141412; --surface:#1d1c1a; --surface-2:#262522; --ink:#f1efe9; --ink-2:#bdb9ae; --ink-3:#8b877d;
+  --line:#33312d; --accent:#fb923c; --accent-soft:#3a2518; --accent-ink:#fdba74;
+  --c-app:#60a5fa; --c-bot:#2dd4bf; --c-lab:#facc15; --c-ai:#a78bfa; --c-etc:#9ca3af;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+}}
+:root[data-theme="dark"]{
+  --bg:#141412; --surface:#1d1c1a; --surface-2:#262522; --ink:#f1efe9; --ink-2:#bdb9ae; --ink-3:#8b877d;
+  --line:#33312d; --accent:#fb923c; --accent-soft:#3a2518; --accent-ink:#fdba74;
+  --c-app:#60a5fa; --c-bot:#2dd4bf; --c-lab:#facc15; --c-ai:#a78bfa; --c-etc:#9ca3af;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+@media (max-width:600px){.wrap{padding:0 16px}}
+
+/* header */
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.brand{font-weight:800;letter-spacing:-.02em;text-decoration:none}
+.brand span{color:var(--accent)}
+.top-actions{display:flex;gap:8px;align-items:center}
+.icon-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;text-decoration:none}
+.icon-btn:hover{color:var(--ink)}
+
+.hero{padding:48px 0 32px}
+.eyebrow{font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.15;letter-spacing:-.035em;margin:12px 0 16px;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{font-size:clamp(15px,2vw,18px);color:var(--ink-2);max-width:640px;margin:0}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:36px 0 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat span{font-size:13px;color:var(--ink-3)}
+@media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* story frame */
+section.block{padding:40px 0}
+.block h2{font-size:22px;letter-spacing:-.02em;margin:0 0 4px}
+.block .sub{color:var(--ink-3);font-size:14px;margin:0 0 20px}
+.frame{display:grid;grid-template-columns:repeat(7,1fr);gap:0;counter-reset:s}
+.frame div{position:relative;padding:14px 10px 14px 0}
+.frame div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--surface);border:1.5px solid var(--accent);color:var(--accent);font-weight:700;font-size:13px;position:relative;z-index:1}
+.frame div::after{content:"";position:absolute;top:28px;left:28px;right:0;height:1.5px;background:var(--line)}
+.frame div:last-child::after{display:none}
+.frame b{display:block;margin-top:10px;font-size:15px}
+.frame small{display:block;color:var(--ink-3);font-size:12.5px;line-height:1.45;padding-right:6px}
+@media (max-width:800px){.frame{grid-template-columns:1fr}.frame div{display:grid;grid-template-columns:28px 1fr;column-gap:12px;padding:0 0 14px}.frame div::after{top:28px;left:13.5px;width:1.5px;height:calc(100% - 28px);right:auto}.frame b{margin-top:2px}.frame small{grid-column:2}}
+
+/* timeline */
+.timeline{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 12px;overflow:hidden}
+.tl-scroll{overflow-x:auto;padding-bottom:8px}
+.tl-grid{position:relative;min-width:680px}
+.tl-months{display:grid;border-bottom:1px solid var(--line);font-size:12px;color:var(--ink-3);padding-bottom:6px}
+.tl-rows{position:relative;padding-top:10px}
+.tl-row{position:relative;height:30px}
+.tl-bar{position:absolute;top:4px;height:22px;border-radius:999px;display:flex;align-items:center;padding:0 10px;font-size:12px;font-weight:600;color:#fff;white-space:nowrap;cursor:pointer;border:0;font-family:inherit;min-width:22px;transition:transform .15s}
+.tl-bar:hover{transform:translateY(-1px)}
+.tl-bar.label-out{color:var(--ink-2);background:transparent!important;padding:0}
+.tl-bar .dot{width:10px;height:10px;border-radius:50%;margin-right:6px;flex:none}
+
+/* filters + grid */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);padding:7px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip .sw{width:8px;height:8px;border-radius:50%}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip small{opacity:.6;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;display:flex;flex-direction:column;text-align:left;padding:0;font:inherit;color:inherit;transition:transform .18s,box-shadow .18s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:var(--shadow);outline:none}
+.card.featured{grid-column:span 1}
+.thumb{aspect-ratio:16/10;background:var(--surface-2);position:relative;overflow:hidden;display:grid;place-items:center}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.thumb.phone img{object-fit:contain;object-position:center;padding:10px 0 0}
+.thumb.phone{background:linear-gradient(160deg,var(--surface-2),var(--bg))}
+.thumb .ph{font-size:44px;font-weight:800;letter-spacing:-.04em;color:var(--ink-3);opacity:.5}
+.thumb .badge{position:absolute;top:10px;left:10px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
+.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.meta{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--ink-3)}
+.cat{display:inline-flex;align-items:center;gap:5px;font-weight:600}
+.cat i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.card h3{margin:0;font-size:18px;letter-spacing:-.02em;line-height:1.3}
+.card p{margin:0;font-size:14px;color:var(--ink-2)}
+.card .iter{margin-top:auto;padding-top:10px;font-size:12.5px;color:var(--ink-3);display:flex;gap:12px}
+
+/* detail */
+dialog{border:0;padding:0;max-width:880px;width:calc(100% - 24px);max-height:calc(100dvh - 24px);border-radius:20px;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,10,8,.55);backdrop-filter:blur(3px)}
+.d-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.d-head .nav{display:flex;gap:6px}
+.d-body{padding:24px 28px 40px}
+@media (max-width:600px){.d-body{padding:20px 16px 32px}}
+.d-title{font-size:clamp(26px,4vw,36px);letter-spacing:-.03em;margin:8px 0 6px;line-height:1.2}
+.d-sub{color:var(--ink-2);margin:0 0 16px;font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.tag{font-size:12px;background:var(--surface-2);color:var(--ink-2);padding:3px 9px;border-radius:6px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:14px;font-weight:600;padding:9px 16px;border-radius:10px}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.d-hero{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface-2);margin-bottom:28px;display:grid;place-items:center}
+.d-hero img{display:block;width:100%;max-height:440px;object-fit:cover;object-position:top}
+.d-hero.phone img{width:auto;max-width:100%;max-height:520px;object-fit:contain}
+
+.story{position:relative;margin:0;padding:0;list-style:none}
+.story>li{position:relative;padding:0 0 26px 44px}
+.story>li::before{content:"";position:absolute;left:13px;top:30px;bottom:0;width:2px;background:var(--line)}
+.story>li:last-child::before{display:none}
+.step-no{position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--surface);border:1.5px solid var(--line);color:var(--ink-2)}
+.story>li.hl .step-no{background:var(--accent);border-color:var(--accent);color:#fff}
+.step-label{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase;margin:3px 0 6px}
+.step-text{margin:0;font-size:15.5px}
+.bubble{background:var(--surface);border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:14px 16px;font-size:14.5px;position:relative;white-space:pre-wrap}
+.bubble.me{background:var(--accent-soft);border-color:transparent;color:var(--ink)}
+.bubble .who{display:block;font-size:11.5px;font-weight:700;color:var(--accent-ink);margin-bottom:4px;letter-spacing:.02em}
+.bubble.empty{color:var(--ink-3);font-style:italic;background:transparent;border-style:dashed}
+.iters{display:flex;flex-direction:column;gap:12px}
+.it{display:grid;grid-template-columns:1fr 24px 1fr;gap:8px;align-items:stretch}
+.it .arrow{display:grid;place-items:center;color:var(--ink-3);font-size:16px}
+.it .fix{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--ink-2)}
+.it .fix b{display:block;font-size:11.5px;color:var(--c-bot);letter-spacing:.02em;margin-bottom:2px}
+.it .bubble{font-size:13.5px;padding:12px 14px}
+@media (max-width:640px){.it{grid-template-columns:1fr}.it .arrow{transform:rotate(90deg);height:14px}}
+.results{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.results li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14.5px;display:flex;gap:10px}
+.results li::before{content:"✓";color:var(--c-bot);font-weight:800}
+.lesson{border-left:3px solid var(--accent);padding:6px 0 6px 16px;font-size:16px;margin:0;color:var(--ink)}
+
+/* add guide */
+.guide{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:22px 24px}
+.guide ol{margin:8px 0 0;padding-left:20px;color:var(--ink-2);font-size:14.5px}
+.guide code{background:var(--surface-2);padding:1px 6px;border-radius:5px;font-size:13px}
+footer{padding:40px 0 60px;color:var(--ink-3);font-size:13px}
+.loading{padding:40px;text-align:center;color:var(--ink-3)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#">threeat<span>.</span>vibe</a>
+    <div class="top-actions">
+      <a class="icon-btn" href="https://github.com/threeat" target="_blank" rel="noopener">GitHub</a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="테마 전환">◐</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Vibe Coding Portfolio</div>
+    <h1>불편함을 <em>한 문장</em>으로 말하고,<br>결과는 내 눈으로 확인합니다.</h1>
+    <p>코드를 직접 쓰기보다 AI에게 정확히 시키고, 써 보고, 다시 고치는 방식으로 만든 프로젝트들입니다. 각 프로젝트마다 문제 인식부터 실제 프롬프트, 수정 과정, 결과까지 담았습니다.</p>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="block">
+    <h2>모든 프로젝트는 이 순서로 읽습니다</h2>
+    <p class="sub">문제 인식 → 해결까지의 스토리 틀</p>
+    <div class="frame">
+      <div><b>왜</b><small>어떤 불편함에서 시작했나</small></div>
+      <div><b>문제</b><small>무엇이 어려웠나</small></div>
+      <div><b>방법</b><small>어떤 순서로 풀었나</small></div>
+      <div><b>프롬프트</b><small>처음 AI에게 한 말 (원문)</small></div>
+      <div><b>아웃풋</b><small>처음 나온 결과</small></div>
+      <div><b>수정</b><small>써 보고 다시 시킨 말</small></div>
+      <div><b>결과·배운 점</b><small>남은 것과 깨달은 것</small></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>타임라인</h2>
+    <p class="sub">막대를 누르면 해당 프로젝트 스토리가 열립니다</p>
+    <div class="timeline"><div class="tl-scroll"><div class="tl-grid" id="timeline"><div class="loading">불러오는 중…</div></div></div></div>
+  </section>
+
+  <section class="block" id="projects">
+    <h2>프로젝트</h2>
+    <p class="sub" id="countSub"></p>
+    <div class="filters" id="filters" role="toolbar" aria-label="분류 필터"></div>
+    <div class="grid" id="grid"><div class="loading">불러오는 중…</div></div>
+  </section>
+
+  <section class="block">
+    <div class="guide">
+      <h2>새 프로젝트 추가하는 법</h2>
+      <ol>
+        <li>저장소의 <code>projects/_template.json</code>을 복사해 <code>projects/15-이름.json</code>처럼 새 파일로 만듭니다.</li>
+        <li>왜·문제·방법·프롬프트·아웃풋·수정·결과 칸을 채우고, 사진은 <code>assets/</code>에 올린 뒤 <code>"image"</code>에 경로를 적습니다.</li>
+        <li>커밋하면 1~2분 뒤 이 페이지에 카드와 타임라인이 자동으로 생깁니다. 새 분류 이름을 쓰면 필터도 자동으로 늘어납니다.</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>© threeat · 이 페이지는 <code>projects/</code> 폴더의 파일을 읽어 자동으로 그려집니다.</footer>
+</div>
+
+<dialog id="detail" aria-labelledby="dTitle">
+  <div class="d-head">
+    <div class="nav"><button class="icon-btn" id="prevBtn" type="button">← 이전</button><button class="icon-btn" id="nextBtn" type="button">다음 →</button></div>
+    <button class="icon-btn" id="closeBtn" type="button">닫기 ✕</button>
+  </div>
+  <div class="d-body" id="dBody"></div>
+</dialog>
+
+<script>
+(() => {
+  // ---------- theme ----------
+  const root = document.documentElement;
+  try { const t = localStorage.getItem('theme'); if (t) root.dataset.theme = t; } catch (e) {}
+  document.getElementById('themeBtn').onclick = () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+  };
+
+  const CAT_COLORS = { '앱': 'var(--c-app)', '자동화·봇': 'var(--c-bot)', '실습·과제': 'var(--c-lab)', 'AI 협업': 'var(--c-ai)' };
+  const EXTRA = ['#db2777', '#0891b2', '#65a30d', '#ea580c'];
+  const catColor = (c, i = 0) => CAT_COLORS[c] || EXTRA[Math.abs([...c].reduce((a, ch) => a + ch.charCodeAt(0), i)) % EXTRA.length];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+  // ---------- load projects: GitHub folder listing → index.json fallback ----------
+  async function listFiles() {
+    const host = location.hostname;
+    const m = host.match(/^([^.]+)\.github\.io$/i);
+    if (m) {
+      const owner = m[1];
+      const seg = location.pathname.split('/').filter(Boolean)[0];
+      const repo = seg && !seg.includes('.') ? seg : `${owner}.github.io`;
+      try {
+        const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/projects`);
+        if (r.ok) {
+          const files = (await r.json()).map(f => f.name).filter(n => n.endsWith('.json') && !n.startsWith('_') && n !== 'index.json');
+          if (files.length) return files;
+        }
+      } catch (e) {}
+    }
+    const r = await fetch('projects/index.json', { cache: 'no-cache' });
+    return r.json();
+  }
+  async function load() {
+    const files = await listFiles();
+    const out = await Promise.all(files.map(f => fetch('projects/' + encodeURIComponent(f), { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null)));
+    return out.filter(Boolean).map((p, i) => ({ id: p.id || files[i].replace(/\.json$/, ''), ...p }))
+      .sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+  }
+
+  // ---------- period helpers ----------
+  const ym = s => { const m = String(s).match(/(\d{4})\D+(\d{1,2})/); return m ? +m[1] * 12 + (+m[2] - 1) : null; };
+  function range(p) {
+    const parts = String(p.period || '').split(/[–~-]\s*(?=\d{4})/);
+    const a = ym(parts[0]); const b = ym(parts[parts.length - 1]) ?? a;
+    return a == null ? null : [a, Math.max(a, b)];
+  }
+
+  let PROJECTS = [], FILTER = '전체', VISIBLE = [];
+
+  function renderStats() {
+    const prompts = PROJECTS.reduce((n, p) => n + (p.prompt ? 1 : 0) + (p.iterations?.length || 0), 0);
+    const live = PROJECTS.filter(p => p.links?.length).length;
+    const cats = new Set(PROJECTS.map(p => p.category)).size;
+    document.getElementById('stats').innerHTML = [
+      [PROJECTS.length, '프로젝트'], [prompts, '기록된 프롬프트·수정'], [live, '바로 볼 수 있는 링크'], [cats, '분야']
+    ].map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
+  }
+
+  function renderTimeline() {
+    const rs = PROJECTS.map(range).filter(Boolean);
+    const el = document.getElementById('timeline');
+    if (!rs.length) { el.innerHTML = ''; return; }
+    const min = Math.min(...rs.map(r => r[0])), max = Math.max(...rs.map(r => r[1]));
+    const n = max - min + 1;
+    const months = Array.from({ length: n }, (_, i) => { const v = min + i; return `${Math.floor(v / 12)}.${String(v % 12 + 1).padStart(2, '0')}`; });
+    const rows = PROJECTS.filter(range).slice().sort((a, b) => range(a)[0] - range(b)[0] || (a.order ?? 0) - (b.order ?? 0));
+    el.innerHTML = `<div class="tl-months" style="grid-template-columns:repeat(${n},1fr)">${months.map(m => `<span>${m}</span>`).join('')}</div>
+      <div class="tl-rows">${rows.map(p => {
+        const [a, b] = range(p);
+        const left = (a - min) / n * 100, width = (b - a + 1) / n * 100;
+        const narrow = width < 100 / n * 1.01 && n > 4;
+        const c = catColor(p.category);
+        return `<div class="tl-row"><button class="tl-bar ${narrow ? 'label-out' : ''}" data-id="${esc(p.id)}" style="left:${left}%;${narrow ? '' : `width:${width}%;`}background:${c}" title="${esc(p.title)} · ${esc(p.period)}">${narrow ? `<span class="dot" style="background:${c}"></span>` : ''}${esc(p.title)}</button></div>`;
+      }).join('')}</div>`;
+    el.querySelectorAll('.tl-bar').forEach(b => b.onclick = () => openDetail(b.dataset.id));
+  }
+
+  function renderFilters() {
+    const cats = ['전체', ...new Set(PROJECTS.map(p => p.category))];
+    document.getElementById('filters').innerHTML = cats.map(c => {
+      const count = c === '전체' ? PROJECTS.length : PROJECTS.filter(p => p.category === c).length;
+      return `<button class="chip" type="button" data-cat="${esc(c)}" aria-pressed="${c === FILTER}">${c === '전체' ? '' : `<span class="sw" style="background:${catColor(c)}"></span>`}${esc(c)} <small>${count}</small></button>`;
+    }).join('');
+    document.querySelectorAll('.chip').forEach(b => b.onclick = () => { FILTER = b.dataset.cat; renderFilters(); renderGrid(); });
+  }
+
+  function thumb(p, cls = 'thumb') {
+    const shape = p.imageShape === 'phone' ? 'phone' : '';
+    const initials = esc((p.title || '?').replace(/\s|\(.*\)/g, '').slice(0, 2));
+    const inner = p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)} 화면" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ph',textContent:'${initials}'}))">` : `<span class="ph" style="color:${catColor(p.category)}">${initials}</span>`;
+    return `<div class="${cls} ${shape}">${inner}${p.featured && cls === 'thumb' ? '<span class="badge">대표</span>' : ''}</div>`;
+  }
+
+  function renderGrid() {
+    VISIBLE = PROJECTS.filter(p => FILTER === '전체' || p.category === FILTER);
+    document.getElementById('countSub').textContent = `${VISIBLE.length}개 · 카드를 누르면 문제 인식부터 해결까지의 스토리가 열립니다`;
+    document.getElementById('grid').innerHTML = VISIBLE.map(p => `
+      <button class="card ${p.featured ? 'featured' : ''}" type="button" data-id="${esc(p.id)}">
+        ${thumb(p)}
+        <div class="card-body">
+          <div class="meta"><span class="cat"><i style="background:${catColor(p.category)}"></i>${esc(p.category)}</span><span>${esc(p.period)}</span></div>
+          <h3>${esc(p.title)}</h3>
+          <p>${esc(p.subtitle)}</p>
+          <div class="iter"><span>💬 프롬프트 ${(p.prompt ? 1 : 0) + (p.iterations?.length || 0)}</span><span>🔁 수정 ${p.iterations?.length || 0}회</span></div>
+        </div>
+      </button>`).join('') || '<div class="loading">아직 프로젝트가 없습니다.</div>';
+    document.querySelectorAll('.card').forEach(c => c.onclick = () => openDetail(c.dataset.id));
+  }
+
+  // ---------- detail ----------
+  const dlg = document.getElementById('detail');
+  let current = null;
+  function step(no, label, html, hl) { return `<li class="${hl ? 'hl' : ''}"><span class="step-no">${no}</span><div class="step-label">${label}</div>${html}</li>`; }
+  function openDetail(id, push = true) {
+    const p = PROJECTS.find(x => x.id === id); if (!p) return;
+    current = id;
+    const its = p.iterations || [];
+    let i = 1;
+    const parts = [
+      step(i++, '왜', `<p class="step-text">${esc(p.why)}</p>`),
+      step(i++, '문제', `<p class="step-text">${esc(p.problem)}</p>`),
+      step(i++, '방법', `<p class="step-text">${esc(p.approach)}</p>`),
+      step(i++, '프롬프트 (원문)', p.prompt ? `<div class="bubble me"><span class="who">나 → AI</span>${esc(p.prompt)}</div>` : `<div class="bubble empty">이 프로젝트는 대화 기록이 남아 있지 않아 README 기준으로 정리했습니다.</div>`, true),
+      step(i++, '아웃풋', `<div class="bubble"><span class="who" style="color:var(--ink-3)">AI 결과</span>${esc(p.output)}</div>`),
+    ];
+    if (its.length) parts.push(step(i++, `수정 ${its.length}회`, `<div class="iters">${its.map((t, k) => `<div class="it"><div class="bubble me"><span class="who">수정 ${k + 1}</span>${esc(t.prompt)}</div><div class="arrow">→</div><div class="fix"><b>바뀐 것</b>${esc(t.fix)}</div></div>`).join('')}</div>`, true));
+    if (p.result?.length) parts.push(step(i++, '결과', `<ul class="results">${p.result.map(r => `<li>${esc(r)}</li>`).join('')}</ul>`));
+    if (p.lessons) parts.push(step(i++, '배운 점', `<p class="lesson">${esc(p.lessons)}</p>`));
+
+    document.getElementById('dBody').innerHTML = `
+      <div class="meta"><span class="cat"><i style="background:${catColor(p.category)}"></i>${esc(p.category)}</span><span>${esc(p.period)}</span></div>
+      <h2 class="d-title" id="dTitle">${esc(p.title)}</h2>
+      <p class="d-sub">${esc(p.subtitle)}</p>
+      <div class="tags">${(p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+      ${p.links?.length ? `<div class="links">${p.links.map((l, k) => `<a class="btn ${k ? 'ghost' : ''}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div>` : ''}
+      ${p.image ? thumb(p, 'd-hero') : ''}
+      <ol class="story">${parts.join('')}</ol>`;
+    if (!dlg.open) dlg.showModal();
+    dlg.scrollTop = 0; dlg.querySelector('.d-body').scrollIntoView({ block: 'start' });
+    if (push && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+  }
+  function move(d) {
+    const list = VISIBLE.length ? VISIBLE : PROJECTS;
+    const k = list.findIndex(p => p.id === current);
+    const next = list[(k + d + list.length) % list.length];
+    if (next) openDetail(next.id);
+  }
+  function close() { dlg.close(); }
+  dlg.addEventListener('close', () => { current = null; if (location.hash) history.pushState(null, '', location.pathname + location.search); });
+  dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+  document.getElementById('closeBtn').onclick = close;
+  document.getElementById('prevBtn').onclick = () => move(-1);
+  document.getElementById('nextBtn').onclick = () => move(1);
+  addEventListener('keydown', e => { if (!dlg.open) return; if (e.key === 'ArrowRight') move(1); if (e.key === 'ArrowLeft') move(-1); });
+  addEventListener('popstate', () => { const id = decodeURIComponent(location.hash.slice(1)); if (id) openDetail(id, false); else if (dlg.open) dlg.close(); });
+
+  load().then(ps => {
+    PROJECTS = ps;
+    renderStats(); renderTimeline(); renderFilters(); renderGrid();
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (id) openDetail(id, false);
+  }).catch(err => {
+    document.getElementById('grid').innerHTML = `<div class="loading">프로젝트를 불러오지 못했습니다. (${esc(err.message)})<br>로컬에서는 <code>python -m http.server</code>로 열어 주세요.</div>`;
+  });
+})();
+</script>
+</body>
+</html>

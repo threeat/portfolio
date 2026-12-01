@@ -1,0 +1,51 @@
+{
+  "id": "05-tetrix",
+  "order": 5,
+  "featured": false,
+  "title": "TETRIX",
+  "subtitle": "인트로 영상 속 블록 친구들과 함께하는 웹 테트리스 + 온라인 대전",
+  "category": "앱",
+  "period": "2026.07 – 2026.10",
+  "image": "assets/tetrix.png",
+  "imageShape": "wide",
+  "tags": [
+    "HTML Canvas",
+    "Web Audio",
+    "Firebase",
+    "4개 언어"
+  ],
+  "links": [
+    {
+      "label": "플레이",
+      "url": "https://threeat.github.io/tetrix/"
+    },
+    {
+      "label": "첫 버전",
+      "url": "https://threeat.github.io/notyet/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/threeat/tetrix"
+    }
+  ],
+  "why": "외부 파일 없이 한 파일로 돌아가는, 끝까지 완성된 게임을 만들어 보고 싶었다.",
+  "problem": "첫 버전(notyet)은 순위가 브라우저 localStorage에만 저장돼 방문자끼리 경쟁할 수 없었고, 혼자 하는 게임이라 금방 지루했다.",
+  "approach": "v1: 순수 HTML/Canvas + Web Audio 칩튠, AI 봇 데모 화면 → v2: 인트로 영상과 콤보 캐릭터 연출, SRS 회전·홀드·7-bag 표준 규칙 → 온라인 1:1 대전(15초 안에 상대가 없으면 AI와 대전).",
+  "prompt": null,
+  "output": "index.html 한 파일 + 인트로 영상. 키보드와 모바일 터치 모두 지원, 한/영/일/중.",
+  "iterations": [
+    {
+      "prompt": "(v1 → v2) 방문자끼리 겨룰 수 없다",
+      "fix": "Firebase로 온라인 매칭과 공격 줄 주고받기 구현"
+    },
+    {
+      "prompt": "(대전) 상대가 없으면 기다리기만 한다",
+      "fix": "15초 뒤 '고민하고 가끔 실수하는' AI 상대로 자동 전환"
+    }
+  ],
+  "result": [
+    "notyet 38커밋 → hiunlv/hihiunlv 실험판 → tetrix 최종판",
+    "표준 가이드라인 점수·회전 규칙 준수"
+  ],
+  "lessons": "여러 저장소로 버전을 나눠 실험한 뒤 최종판을 따로 둔 것이, 실패해도 되돌아갈 곳을 남겨 주었다."
+}
