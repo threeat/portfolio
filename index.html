@@ -94,6 +94,21 @@ section{padding:56px 0}
 .stat b{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1.1;font-variant-numeric:tabular-nums}
 .stat span{color:var(--ink-3);font-size:13px}
 
+/* journey */
+.j-intro{max-width:760px;margin:-16px auto 36px;text-align:center;color:var(--ink-2);font-size:16px;line-height:1.8}
+.journey{position:relative;max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.journey::before{content:"";position:absolute;left:27px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--pink),var(--violet-2),var(--mint))}
+.jc{position:relative;display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start}
+.jc .dot{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:15px;color:#fff;background:linear-gradient(135deg,var(--pink),var(--violet-2));box-shadow:0 0 0 6px var(--bg),0 8px 24px rgba(236,72,153,.35);z-index:1}
+.jc .glow{padding:18px 22px}
+.jc .per{color:var(--mint);font-size:13px;font-family:var(--mono)}
+.jc h4{margin:2px 0 8px;font-size:19px;color:#fff}
+.jc p{margin:0 0 12px;color:var(--ink-2);font-size:15px;line-height:1.75}
+.jc .chips{display:flex;flex-wrap:wrap;gap:6px}
+.jc .chips button{border:1px solid var(--line-2);background:#0a0d25;color:var(--ink);padding:5px 11px;border-radius:999px;font-size:12.5px;cursor:pointer;transition:border-color .2s,color .2s}
+.jc .chips button:hover{border-color:var(--pink);color:var(--pink-2)}
+@media (max-width:600px){.journey::before{left:19px}.jc{grid-template-columns:40px 1fr;gap:12px}.jc .dot{width:40px;height:40px;font-size:12.5px}}
+
 /* experience-like timeline */
 .exp{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:start}
 @media (max-width:900px){.exp{grid-template-columns:1fr}}
@@ -239,6 +254,25 @@ dialog::backdrop{background:rgba(5,6,20,.7);backdrop-filter:blur(4px)}
 .results li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14.5px;display:flex;gap:10px;color:var(--ink-2)}
 .results li::before{content:"✓";color:var(--mint);font-weight:800}
 .lesson{border-left:3px solid var(--pink);padding:6px 0 6px 16px;font-size:16px;margin:0;color:#fff}
+.tale{background:linear-gradient(135deg,rgba(26,20,67,.7),rgba(13,18,36,.9));border:1px solid var(--line-2);border-radius:14px;padding:22px 24px;margin:0 0 30px}
+.tale h3{margin:0 0 12px;font-size:13px;letter-spacing:.08em;color:var(--mint);font-family:var(--mono)}
+.tale p{margin:0 0 14px;color:var(--ink);font-size:15.5px;line-height:1.85}
+.tale p:last-child{margin:0}
+.tale p::first-letter{color:var(--pink-2);font-weight:700}
+.alist{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:a}
+.alist li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14.5px;color:var(--ink-2)}
+.alist li::before{counter-increment:a;content:counter(a);width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:#1a1443;color:var(--mint);font-family:var(--mono);font-size:12px;font-weight:700}
+.alist b{color:#fff;font-weight:600;margin-right:6px}
+.chal{display:grid;gap:10px}
+.chal div{border-left:3px solid var(--c-orange);background:var(--card);border-radius:0 10px 10px 0;padding:10px 14px;font-size:14.5px;color:var(--ink-2)}
+.chal b{display:block;color:#fff;font-size:14.5px;margin-bottom:2px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.split{grid-template-columns:1fr}}
+.split div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.split h5{margin:0 0 8px;font-size:12.5px;font-family:var(--mono);letter-spacing:.04em}
+.split ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:14px;line-height:1.7}
+.it .issue{grid-column:1/-1;font-size:12.5px;color:var(--c-amber);margin-bottom:-2px}
+.it .issue::before{content:"써 보니 → "}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -249,6 +283,7 @@ dialog::backdrop{background:rgba(5,6,20,.7);backdrop-filter:blur(4px)}
     <button class="menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false">☰</button>
     <ul class="menu" id="menu">
       <li><a href="#about">ABOUT</a></li>
+      <li><a href="#journey">JOURNEY</a></li>
       <li><a href="#timeline">TIMELINE</a></li>
       <li><a href="#skills">SKILLS</a></li>
       <li><a href="#map">3D MAP</a></li>
@@ -289,6 +324,13 @@ dialog::backdrop{background:rgba(5,6,20,.7);backdrop-filter:blur(4px)}
       </div>
       <div class="stats" id="stats"></div>
     </div>
+  </section>
+
+  <!-- journey -->
+  <section id="journey" class="reveal">
+    <div class="sec-title"><span id="jTitle">My Vibe Coding Journey</span></div>
+    <p class="j-intro" id="jIntro"></p>
+    <div class="journey" id="jList"></div>
   </section>
 
   <!-- timeline -->
@@ -474,6 +516,22 @@ dialog::backdrop{background:rgba(5,6,20,.7);backdrop-filter:blur(4px)}
     document.querySelectorAll('#expList button').forEach(b => b.onclick = () => openDetail(b.dataset.id));
   }
 
+  async function renderJourney() {
+    const sec = document.getElementById('journey');
+    try {
+      const j = await (await fetch('journey.json', { cache: 'no-cache' })).json();
+      const byId = Object.fromEntries(PROJECTS.map(p => [p.id, p]));
+      document.getElementById('jTitle').textContent = j.title || 'My Vibe Coding Journey';
+      document.getElementById('jIntro').textContent = j.intro || '';
+      document.getElementById('jList').innerHTML = (j.chapters || []).map(c => `
+        <div class="jc"><div class="dot">${esc(c.no)}</div>
+          <div class="glow"><span class="per">${esc(c.period)}</span><h4>${esc(c.title)}</h4><p>${esc(c.text)}</p>
+            <div class="chips">${(c.projects || []).filter(id => byId[id]).map(id => `<button type="button" data-id="${esc(id)}">${esc(byId[id].title)} →</button>`).join('')}</div>
+          </div></div>`).join('');
+      document.querySelectorAll('#jList [data-id]').forEach(b => b.onclick = () => openDetail(b.dataset.id));
+    } catch (e) { sec.style.display = 'none'; }
+  }
+
   function renderSkills() {
     const tags = tagCounts();
     const card = ([t, n], i) => `<div class="sk"><i style="background:${SKILL_COLORS[i % SKILL_COLORS.length]}">${esc(t.replace(/[^A-Za-z가-힣0-9]/g, '').slice(0, 2).toUpperCase() || '•')}</i><span>${esc(t)}${n > 1 ? ` ×${n}` : ''}</span></div>`;
@@ -572,12 +630,16 @@ dialog::backdrop{background:rgba(5,6,20,.7);backdrop-filter:blur(4px)}
     const parts = [
       step(i++, '왜', `<p class="step-text">${esc(p.why)}</p>`),
       step(i++, '문제', `<p class="step-text">${esc(p.problem)}</p>`),
-      step(i++, '방법', `<p class="step-text">${esc(p.approach)}</p>`),
+      step(i++, '방법', Array.isArray(p.approach)
+        ? `<ol class="alist">${p.approach.map(a => `<li><span><b>${esc(a.title)}</b>${esc(a.detail)}</span></li>`).join('')}</ol>`
+        : `<p class="step-text">${esc(p.approach)}</p>`),
       step(i++, '프롬프트 (원문)', p.prompt ? `<div class="bubble me"><span class="who">me → AI</span>${esc(p.prompt)}</div>` : `<div class="bubble empty">이 프로젝트는 대화 기록이 남아 있지 않아 README 기준으로 정리했습니다.</div>`, true),
       step(i++, '아웃풋', `<div class="bubble"><span class="who" style="color:var(--mint)">AI → output</span>${esc(p.output)}</div>`),
     ];
-    if (its.length) parts.push(step(i++, `수정 ${its.length}회`, `<div class="iters">${its.map((t, k) => `<div class="it"><div class="bubble me"><span class="who">fix #${k + 1}</span>${esc(t.prompt)}</div><div class="arrow">→</div><div class="fix"><b>changed</b>${esc(t.fix)}</div></div>`).join('')}</div>`, true));
+    if (p.challenges?.length) parts.push(step(i++, '막힌 점과 해결', `<div class="chal">${p.challenges.map(c => `<div><b>${esc(c.title)}</b>${esc(c.detail)}</div>`).join('')}</div>`));
+    if (its.length) parts.push(step(i++, `수정 ${its.length}회`, `<div class="iters">${its.map((t, k) => `<div class="it">${t.issue ? `<div class="issue">${esc(t.issue)}</div>` : ''}<div class="bubble me"><span class="who">fix #${k + 1}</span>${esc(t.prompt)}</div><div class="arrow">→</div><div class="fix"><b>changed</b>${esc(t.fix)}</div></div>`).join('')}</div>`, true));
     if (p.result?.length) parts.push(step(i++, '결과', `<ul class="results">${p.result.map(r => `<li>${esc(r)}</li>`).join('')}</ul>`));
+    if (p.split && (p.split.me?.length || p.split.ai?.length)) parts.push(step(i++, '내가 한 일 · AI가 한 일', `<div class="split"><div><h5 style="color:var(--pink-2)">me</h5><ul>${(p.split.me || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h5 style="color:var(--mint)">AI</h5><ul>${(p.split.ai || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>`));
     if (p.lessons) parts.push(step(i++, '배운 점', `<p class="lesson">${esc(p.lessons)}</p>`));
     document.getElementById('dBody').innerHTML = `
       <span class="d-cat">${esc(p.category)} · ${esc(p.period)}</span>
@@ -586,6 +648,7 @@ dialog::backdrop{background:rgba(5,6,20,.7);backdrop-filter:blur(4px)}
       <div class="tags">${(p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
       ${p.links?.length ? `<div class="links">${p.links.map((l, k) => `<a class="${k ? 'btn-o' : 'btn-g'}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div>` : ''}
       ${p.image ? thumb(p, 'd-hero') : ''}
+      ${p.narrative?.length ? `<div class="tale"><h3>// STORY</h3>${p.narrative.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : ''}
       <ol class="story">${parts.join('')}</ol>`;
     if (!dlg.open) dlg.showModal();
     dlg.scrollTop = 0;
@@ -602,7 +665,7 @@ dialog::backdrop{background:rgba(5,6,20,.7);backdrop-filter:blur(4px)}
 
   load().then(ps => {
     PROJECTS = ps;
-    renderHero(); renderStats(); renderTimeline(); renderSkills(); renderLegend(); renderFeatured(); renderFilters(); renderGrid(); renderRepos();
+    renderHero(); renderStats(); renderJourney(); renderTimeline(); renderSkills(); renderLegend(); renderFeatured(); renderFilters(); renderGrid(); renderRepos();
     window.__openDetail = openDetail;
     window.PORTFOLIO = PROJECTS;
     dispatchEvent(new Event('portfolio-ready'));
