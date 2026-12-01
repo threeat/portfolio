@@ -1,0 +1,29 @@
+{
+  "id": "09-library-loan",
+  "order": 9,
+  "featured": false,
+  "title": "도서관 대출 시스템 (실기 시험)",
+  "subtitle": "코드를 읽지 않고도 '결과가 맞는지 내 눈으로' 검증하기",
+  "category": "실습·과제",
+  "period": "2026.10",
+  "image": "assets/library.png",
+  "imageShape": "wide",
+  "tags": ["Python", "브라우저 Python", "테스트 설계", "GitHub Pages"],
+  "links": [
+    {"label": "도서관 대출", "url": "https://threeat.github.io/library-loan/"},
+    {"label": "GitHub", "url": "https://github.com/threeat/library-loan"}
+  ],
+  "why": "바이브코딩 실기 시험: Claude에게 만들게 하고, 결과가 맞는지는 내가 확인해야 했다.",
+  "problem": "대출 기한, 연체 일수, 연체 후 대출 정지, 정지 중 반납, 빌린 날보다 이른 날짜의 반납 같은 경계 조건을 AI가 문제지와 다르게 해석하기 쉬웠다.",
+  "approach": "문제지를 통째로 읽혀 1~5단계를 순서대로 진행 → AI가 헷갈린 규칙은 문제지 기준으로 직접 답함 → check.py 샘플 통과 → 임의 테스트 20개와 경계값 테스트를 추가해 직접 검증 → 웹페이지 배포.",
+  "prompt": "problem에 있는 파일에서 1단계 부터 5단계 까지 순차적으로 진행해주고, 모르는게 있으면 질문해",
+  "output": "solution.py(LibraryLoan: borrow, return_book, get_loans)와 대출·반납·목록을 쓸 수 있는 웹페이지.",
+  "iterations": [
+    {"prompt": "대출 정지 중이어도 반납은 할수있습니다. 정지는 빌리는 것만 막습니다. … 빌린 날보다 이른 날짜로 반납하는 것만 문제지대로 실패입니다.", "fix": "AI의 질문에 문제지 기준으로 답해 해석 차이를 없앰"},
+    {"prompt": "임의 샘플 20개 만들어서 확인해봐", "fix": "자체 테스트 20개와 경계값 테스트로 직접 검증"},
+    {"prompt": "LibraryLoan, borrow, return_book, get_loans 이름은 바꾸지 마세요. 바꾸면 채점이 되지 않습니다. 안바꿨지?", "fix": "채점 조건(함수 이름)을 다시 확인"},
+    {"prompt": "여기서 문제가 될만한거 없어?", "fix": "정지 중 반납, 날짜 순서와 상관없는 대출 등 남은 위험을 테스트로 추가"}
+  ],
+  "result": ["샘플 테스트 전부 통과 + 자체 테스트 추가", "휴대폰으로 열리는 배포 링크 제출"],
+  "lessons": "AI가 만든 코드를 검증하는 가장 쉬운 방법은 '내가 예상한 결과표'를 먼저 쓰고 테스트를 늘리는 것이었다."
+}
